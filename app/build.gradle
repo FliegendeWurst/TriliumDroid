@@ -9,8 +9,8 @@ android {
     defaultConfig {
         applicationId "eu.fliegendewurst.triliumdroid"
         minSdkVersion 24
-        compileSdk 36
-        targetSdkVersion 36
+        compileSdk 37
+        targetSdkVersion 37
         versionCode 24
         versionName "0.105.0-alpha19"
 
@@ -50,8 +50,8 @@ android {
 
     compileOptions {
         coreLibraryDesugaringEnabled true
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
     }
     packaging {
         resources.excludes.add("META-INF/versions/9/OSGI-INF/MANIFEST.MF")
@@ -73,25 +73,25 @@ android {
 
 kotlin {
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_1_8
+        jvmTarget = JvmTarget.JVM_11
     }
 }
 
 dependencies {
-    def nav_version = "2.9.6"
+    def nav_version = "2.10.2"
 
-    implementation 'androidx.core:core-ktx:1.17.0'
-    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.core:core:1.19.1'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
     implementation "androidx.navigation:navigation-fragment-ktx:$nav_version"
     implementation "androidx.navigation:navigation-ui-ktx:$nav_version"
-    implementation "androidx.fragment:fragment-ktx:1.8.9"
+    implementation "androidx.fragment:fragment:1.9.1"
     implementation "androidx.viewpager2:viewpager2:1.1.0"
-    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'com.google.android.material:material:1.14.0'
     implementation "androidx.preference:preference-ktx:1.2.1"
-    implementation "com.squareup.okhttp3:okhttp:5.3.2"
-    implementation "com.squareup.okhttp3:okhttp-tls:5.3.2"
+    implementation "com.squareup.okhttp3:okhttp:5.5.1"
+    implementation "com.squareup.okhttp3:okhttp-tls:5.5.1"
 //    implementation "com.github.skydoves:colorpickerview:2.3.0"
-    implementation "org.bouncycastle:bcprov-lts8on:2.73.10"
+    implementation "org.bouncycastle:bcprov-lts8on:2.73.13"
     implementation 'com.wdullaer:materialdatetimepicker:4.2.3'
 
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs_nio:2.1.5'
