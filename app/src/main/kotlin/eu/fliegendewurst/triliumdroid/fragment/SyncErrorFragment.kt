@@ -12,6 +12,7 @@ import eu.fliegendewurst.triliumdroid.databinding.FragmentSyncErrorBinding
 import eu.fliegendewurst.triliumdroid.dialog.ConfigureFabsDialog.SYNC
 import eu.fliegendewurst.triliumdroid.dialog.ConfigureSyncDialog
 import eu.fliegendewurst.triliumdroid.sync.IncorrectPasswordException
+import eu.fliegendewurst.triliumdroid.sync.IncorrectTOTPException
 import eu.fliegendewurst.triliumdroid.sync.MismatchedDatabaseException
 import java.net.ConnectException
 import java.net.UnknownHostException
@@ -77,6 +78,9 @@ class SyncErrorFragment : Fragment(R.layout.fragment_sync_error) {
 			}
 			if (causes.any { it is IncorrectPasswordException }) {
 				text += " ${s(R.string.error_incorrect_password)}"
+			}
+			if (causes.any { it is IncorrectTOTPException }) {
+				text += " ${s(R.string.error_incorrect_totp)}"
 			}
 			binding!!.labelSyncErrorHint.text = text
 		}

@@ -3,6 +3,7 @@
     <string name="server_placeholder" translatable="false">https://example.trilium.cc</string>
     <string name="user_placeholder">Username</string>
     <string name="password_placeholder">Trilium password</string>
+    <string name="totp_placeholder">TOTP token</string>
     <string name="basic_auth_user_placeholder">User ID</string>
     <string name="basic_auth_placeholder">Password</string>
     <string name="fab_description">Primary action</string>
@@ -16,6 +17,7 @@
     <string name="action_sync">Sync</string>
     <string name="settings_sync_server_header">Sync server</string>
     <string name="password_label">Password</string>
+    <string name="totp_label">TOTP token / Recovery code (optional)</string>
     <string name="basic_auth_label">HTTP Basic authentication (optional)</string>
     <string name="server_label">Server instance address (host + port)</string>
     <string name="action_share">Share</string>
@@ -115,6 +117,7 @@
     <string name="error_unknown_host">The hostname of the sync server could not be resolved.</string>
     <string name="error_mismatched_database">The local database does not match the sync server\'s database. You must delete the previous database in the settings, if you really want to switch to the new database.</string>
     <string name="error_incorrect_password">The password is incorrect.</string>
+    <string name="error_incorrect_totp">The TOTP token is incorrect.</string>
     <string name="label_sync_error">Sync error</string>
     <string name="label_limit_sync_to_network">Limit synchronization to network (optional)</string>
     <string name="button_current_network">Current network</string>
@@ -151,6 +154,7 @@
     <string name="widget_action_edit">Edit note</string>
     <string name="widget_description">TriliumDroid widget</string>
     <string name="open_note">Open note</string>
+    <string name="local_network_unavailable">Local network not available, make sure server is reachable.</string>
     <string name="title_trust_sync_server_certificate">Trust sync server certificate?</string>
     <string name="toast_sync_unavailable">Sync not configured!</string>
     <string name="snackbar_sync_start">Sync: starting…</string>

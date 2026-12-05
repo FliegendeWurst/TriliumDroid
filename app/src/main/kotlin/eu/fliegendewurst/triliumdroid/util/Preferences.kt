@@ -19,6 +19,7 @@ object Preferences {
 
 	private const val HOSTNAME = "hostname"
 	private const val PASSWORD = "password"
+	private const val TOTP = "totp"
 	private const val BASIC_AUTH_USER = "basicAuthUser"
 	private const val BASIC_AUTH_PASSWORD = "basicAuthPassword"
 	private const val INSTANCE_ID = "instanceId"
@@ -57,6 +58,7 @@ object Preferences {
 
 	fun hostname(): String? = prefs.getString(HOSTNAME, null)
 	fun password(): String? = prefs.getString(PASSWORD, null)
+	fun totp(): String? = prefs.getString(TOTP, null)
 	fun basicAuthUser(): String? = prefs.getString(BASIC_AUTH_USER, null)
 	fun basicAuthPassword(): String? = prefs.getString(BASIC_AUTH_PASSWORD, null)
 	fun instanceId(): String = prefs.getString(INSTANCE_ID, null).let {
@@ -128,6 +130,8 @@ object Preferences {
 
 	fun setHostname(hostname: String) = prefs.edit { putString(HOSTNAME, hostname) }
 	fun setPassword(password: String) = prefs.edit { putString(PASSWORD, password) }
+
+	fun setTotp(totp: String) = prefs.edit { putString(TOTP, totp) }
 	fun setBasicAuthUser(username: String) = prefs.edit { putString(BASIC_AUTH_USER, username) }
 	fun setBasicAuthPassword(password: String) =
 		prefs.edit { putString(BASIC_AUTH_PASSWORD, password) }

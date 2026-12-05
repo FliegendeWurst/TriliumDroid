@@ -21,6 +21,7 @@ object ConfigureSyncDialog {
 	fun showDialog(activity: AppCompatActivity, callback: () -> Unit) {
 		var server: EditText? = null
 		var password: EditText? = null
+		var totp: EditText? = null
 		var basicAuthUser: EditText? = null
 		var basicAuthPassword: EditText? = null
 		val dialog = AlertDialog.Builder(activity)
@@ -30,6 +31,7 @@ object ConfigureSyncDialog {
 				done(
 					server!!.text.toString(),
 					password!!.text.toString(),
+					totp!!.text.toString(),
 					basicAuthUser!!.text.toString(),
 					basicAuthPassword!!.text.toString()
 				)
@@ -41,6 +43,7 @@ object ConfigureSyncDialog {
 
 		server = dialog.findViewById(R.id.server)!!
 		password = dialog.findViewById(R.id.password)!!
+		totp = dialog.findViewById(R.id.totp)!!
 		basicAuthUser = dialog.findViewById(R.id.basic_auth_user)!!
 		basicAuthPassword = dialog.findViewById(R.id.basic_auth_password)!!
 		val buttonConfigureMtls = dialog.findViewById<Button>(R.id.button_configure_mtls)!!
@@ -118,6 +121,7 @@ object ConfigureSyncDialog {
 	private fun done(
 		serverInput: String,
 		password: String,
+		totp: String,
 		basicAuthUser: String,
 		basicAuthPassword: String
 	) {
@@ -127,6 +131,7 @@ object ConfigureSyncDialog {
 		}
 		Preferences.setHostname(server)
 		Preferences.setPassword(password)
+		Preferences.setTotp(totp)
 		Preferences.setBasicAuthUser(basicAuthUser)
 		Preferences.setBasicAuthPassword(basicAuthPassword)
 	}

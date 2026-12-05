@@ -11,8 +11,8 @@ android {
         minSdkVersion 24
         compileSdk 37
         targetSdkVersion 37
-        versionCode 24
-        versionName "0.105.0-alpha19"
+        versionCode 25
+        versionName "0.108.0-alpha20"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments useTestStorageService: "true"

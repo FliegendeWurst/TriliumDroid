@@ -1,0 +1,4 @@
+Features
+- Support for Trilium 0.107 / 0.108
+- Trust server certificates signed by a system CA
+- Login with TOTP code, if enabled

@@ -51,6 +51,7 @@ object ConnectionUtil {
 	private var client: OkHttpClient? = null
 	private var server: String = "http://0.0.0.0"
 	private var password: String = "aaaaaa" // easy to catch in logs
+	private var totp: String = ""
 	private var syncVersion: Int = Cache.Versions.SYNC_VERSION
 	private var loginFails = 0
 
@@ -80,6 +81,7 @@ object ConnectionUtil {
 	) {
 		server = Preferences.hostname()!!
 		password = Preferences.password()!!
+		totp = Preferences.totp() ?: ""
 		val instanceId = Preferences.instanceId()
 		Log.d(TAG, "setup with server = $server, instance ID = $instanceId")
 		val documentSecret = Preferences.documentSecret()
@@ -283,6 +285,7 @@ object ConnectionUtil {
 				"trilium-cred",
 				Base64.encode("user:$password".encodeToByteArray())
 			)
+			reqBuilder.addHeader("trilium-totp", totp)
 		}
 		val req = reqBuilder.build()
 		Log.i(TAG, req.url.encodedPath)
@@ -292,9 +295,14 @@ object ConnectionUtil {
 					response.use {
 						val resp = response.body!!.string()
 						try {
-							if (response.code == 401 && resp == "Incorrect password") {
-								callbackError(IncorrectPasswordException("$path returned 401"))
-								return
+							if (response.code == 401) {
+								if (resp == "Incorrect password") {
+									callbackError(IncorrectPasswordException("$path returned 401"))
+									return
+								} else if (resp == "TOTP token is required" || resp == "Incorrect TOTP token") {
+									callbackError(IncorrectTOTPException())
+									return
+								}
 							}
 							if (response.code != 200) {
 								callbackError(IllegalStateException("bad sync-seed response code ${response.code}, $resp"))

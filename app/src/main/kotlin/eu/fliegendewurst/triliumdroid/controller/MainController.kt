@@ -1,11 +1,13 @@
 package eu.fliegendewurst.triliumdroid.controller
 
+import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.appwidget.AppWidgetManager
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.icu.util.Calendar
 import android.os.Build
 import android.os.StrictMode
@@ -16,7 +18,9 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity.NOTIFICATION_SERVICE
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.net.toUri
 import androidx.core.text.parseAsHtml
 import androidx.lifecycle.lifecycleScope
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog
@@ -471,10 +475,8 @@ class MainController {
 
 		R.id.action_help -> {
 			activity.lifecycleScope.launch {
-				val help = NoteId("_help")
-				val helpNote = Notes.getNote(help) ?: return@launch
-				val helpNoteBranch = Branches.getNotePath(help).firstOrNull() ?: return@launch
-				noteHistory.addAndRestore(NavigationItem(helpNote, helpNoteBranch), activity)
+				val browserIntent = Intent(Intent.ACTION_VIEW, "https://docs.triliumnotes.org/".toUri())
+				activity.startActivity(browserIntent)
 			}
 			true
 		}
@@ -945,6 +947,20 @@ class MainController {
 		if (!Preferences.syncConfigured()) {
 			Toast.makeText(activity, R.string.toast_sync_unavailable, Toast.LENGTH_SHORT).show()
 			return
+		}
+		if (Build.VERSION.SDK_INT >= 37) {
+			if (ContextCompat.checkSelfPermission(
+					activity,
+					Manifest.permission.ACCESS_LOCAL_NETWORK
+				) == PackageManager.PERMISSION_GRANTED
+			) {
+				// all good
+			} else {
+				activity.localNetworkPermissionLauncher.launch(
+					Manifest.permission.ACCESS_LOCAL_NETWORK
+				)
+				return
+			}
 		}
 		activity.indicateSyncStart()
 		activity.lifecycleScope.launch {

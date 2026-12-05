@@ -26,7 +26,9 @@ import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.Spinner
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.view.GravityCompat
@@ -100,6 +102,23 @@ class MainActivity : AppCompatActivity() {
 
 	private var hideLeftFAB = false
 	private var hideRightFAB = false
+
+	val localNetworkPermissionLauncher =
+		registerForActivityResult(
+			ActivityResultContracts.RequestPermission()
+		) { isGranted ->
+
+			if (isGranted) {
+				controller.doMenuAction(this, R.id.action_sync)
+			} else {
+				// Permission denied
+				Toast.makeText(
+					this,
+					R.string.local_network_unavailable,
+					Toast.LENGTH_LONG
+				).show()
+			}
+		}
 
 	var tree: TreeItemAdapter? = null
 

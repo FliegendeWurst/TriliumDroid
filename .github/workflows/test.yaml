@@ -18,10 +18,8 @@ jobs:
           key: ${{ runner.os }}-build-${{ hashFiles('app/build.gradle') }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-        with:
-          extra-conf: "extra-substituters = https://cache.garnix.io\nextra-trusted-public-keys = cache.garnix.io:CTFPyKSLcx5RMJKfLo5EEPUObbA78b0YQ2DTCJXqr9g="
       - name: Install Trilium Server and ImageMagick
-        run: nix profile install github:TriliumNext/Trilium/a0908a6e1e1741a3c3824d803da07300183dcb0c#server nixpkgs/master#imagemagick
+        run: nix profile install github:TriliumNext/Trilium/e4cdc5363d270531159f57d6a8dc381f3e06f2e6#server nixpkgs/master#imagemagick
       - name: Run Trilium Server
         run: ./app/test/setup-test-server.sh
       - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v5.0.0
