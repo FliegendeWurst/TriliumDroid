@@ -53,8 +53,9 @@
             android:name="androidx.navigation.fragment.NavHostFragment"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_below="@id/toolbar"
+            android:layout_alignParentTop="true"
             android:layout_alignParentBottom="true"
+            android:paddingTop="?attr/actionBarSize"
             app:defaultNavHost="true"
             app:navGraph="@navigation/nav_graph"
             tools:layout="@layout/fragment_note" />

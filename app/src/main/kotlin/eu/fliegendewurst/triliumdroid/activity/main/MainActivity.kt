@@ -32,6 +32,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.view.GravityCompat
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.NavHostFragment
@@ -152,6 +153,10 @@ class MainActivity : AppCompatActivity() {
 
 		val toolbar = binding.toolbar
 		toolbar.title = ""
+		toolbar.setOnLongClickListener {
+			hideActionBar()
+			true
+		}
 		setSupportActionBar(toolbar)
 		binding.toolbarIcon.setOnClickListener {
 			controller.titleIconClicked(this)
@@ -807,6 +812,7 @@ class MainActivity : AppCompatActivity() {
 	fun load(note: Note, branch: Branch?, content: Blob? = null) {
 		Log.i(TAG, "loading note ${note.id} @ branch ${branch?.id} @ revision $content")
 		Preferences.setLastNote(note.id)
+		showActionBar()
 		// make sure note is visible
 		lifecycleScope.launch {
 			val path = Branches.getNotePath(note.id)
@@ -920,5 +926,21 @@ class MainActivity : AppCompatActivity() {
 	override fun onLowMemory() {
 		Assets.trimMemory()
 		Blobs.trimMemory()
+	}
+
+	var oldPadding: Int? = null
+
+	private fun hideActionBar() {
+		supportActionBar?.hide()
+		oldPadding = binding.fragmentContainer.paddingTop
+		binding.fragmentContainer.updatePadding(top = 0)
+	}
+
+	private fun showActionBar() {
+		if (oldPadding != null) {
+			supportActionBar?.show()
+			binding.fragmentContainer.updatePadding(top = oldPadding!!)
+			oldPadding = null
+		}
 	}
 }
