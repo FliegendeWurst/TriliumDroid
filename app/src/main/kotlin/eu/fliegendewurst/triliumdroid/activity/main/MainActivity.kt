@@ -157,6 +157,10 @@ class MainActivity : AppCompatActivity() {
 			hideActionBar()
 			true
 		}
+		binding.toolbarTitle.setOnLongClickListener {
+			hideActionBar()
+			true
+		}
 		setSupportActionBar(toolbar)
 		binding.toolbarIcon.setOnClickListener {
 			controller.titleIconClicked(this)
@@ -897,6 +901,7 @@ class MainActivity : AppCompatActivity() {
 	fun getNoteFragment(): NoteFragment {
 		var frag = getFragment()
 		if (frag is NoteFragment) {
+			fixVisibilityFABs(false)
 			return frag
 		}
 		// replace fragment
@@ -934,6 +939,7 @@ class MainActivity : AppCompatActivity() {
 		supportActionBar?.hide()
 		oldPadding = binding.fragmentContainer.paddingTop
 		binding.fragmentContainer.updatePadding(top = 0)
+		fixVisibilityFABs(true)
 	}
 
 	private fun showActionBar() {
