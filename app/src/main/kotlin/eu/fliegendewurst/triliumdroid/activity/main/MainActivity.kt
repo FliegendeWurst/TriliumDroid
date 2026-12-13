@@ -74,6 +74,7 @@ import eu.fliegendewurst.triliumdroid.fragment.NoteMapFragment
 import eu.fliegendewurst.triliumdroid.fragment.NoteRelatedFragment
 import eu.fliegendewurst.triliumdroid.fragment.NoteTreeFragment
 import eu.fliegendewurst.triliumdroid.fragment.SyncErrorFragment
+import eu.fliegendewurst.triliumdroid.fragment.UnsyncedNoteFragment
 import eu.fliegendewurst.triliumdroid.fragment.note.CanvasNoteFragment
 import eu.fliegendewurst.triliumdroid.fragment.note.NoteFragment
 import eu.fliegendewurst.triliumdroid.service.Icon
@@ -824,7 +825,13 @@ class MainActivity : AppCompatActivity() {
 				load(Notes.getRootNote(), null)
 				return@launch
 			}
-			if (noteContent.isProtected && !ProtectedSession.isActive()) {
+			if (noteContent.content()?.size == 0 && noteContent.blobId != Blobs.EMPTY_BLOB_ID) {
+				val frag = UnsyncedNoteFragment()
+				val b = Bundle()
+				b.putString("blobId", noteContent.blobId.id)
+				frag.arguments = b
+				showFragment(frag, true)
+			} else if (noteContent.isProtected && !ProtectedSession.isActive()) {
 				showFragment(EncryptedNoteFragment(), true)
 			} else if (noteContent.type == "canvas" || noteContent.isGeoMap()) {
 				getCanvasNoteFragment().load(noteContent, content)

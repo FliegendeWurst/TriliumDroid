@@ -217,7 +217,7 @@ object Sync {
 				}
 			val logMarkerId = "trilium-droid"
 			val changesUri =
-				"/api/sync/changed?instanceId=${Preferences.instanceId()}&lastEntityChangeId=${lastSyncedPull}&logMarkerId=${logMarkerId}"
+				"/api/sync/changed?instanceId=${Preferences.instanceId()}&lastEntityChangeId=${lastSyncedPull}&logMarkerId=${logMarkerId}&maxBlobContentSize=10485760"
 
 			ConnectionUtil.doSyncRequest(changesUri, { resp ->
 				runBlocking {
