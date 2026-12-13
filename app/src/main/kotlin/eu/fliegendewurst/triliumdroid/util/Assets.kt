@@ -162,7 +162,7 @@ object Assets {
 		}
 		val zip = ZipFile(webZipCached.toFile())
 		val zipEntry = zip.getEntry(url.replace('/', '_')) ?: return null
-		return zip.getInputStream(zipEntry)
+		return AssetInputStream(zip.getInputStream(zipEntry), zip)
 	}
 
 	private fun docAssetInternal(context: Context, docName: String): InputStream? {
@@ -183,7 +183,7 @@ object Assets {
 		}
 		val zip = ZipFile(docZipCached.toFile())
 		val zipEntry = zip.getEntry("en/${docName}.html") ?: return null
-		return zip.getInputStream(zipEntry)
+		return AssetInputStream(zip.getInputStream(zipEntry), zip)
 	}
 
 	private fun stylesheetInternal(context: Context, filename: String): InputStream? {
@@ -204,7 +204,7 @@ object Assets {
 		}
 		val zip = ZipFile(cssZipCached.toFile())
 		val zipEntry = zip.getEntry(filename) ?: return null
-		return zip.getInputStream(zipEntry)
+		return AssetInputStream(zip.getInputStream(zipEntry), zip)
 	}
 
 	fun trimMemory() {
