@@ -435,8 +435,8 @@ object ConnectionUtil {
 				response.use {
 					try {
 						val body = response.body!!
-						if (body.contentLength() >= 30000000) {
-							Log.e(TAG, "sync data too big: ${body.contentLength()} bytes > 30 MB")
+						if (body.contentLength() >= 60000000) {
+							Log.e(TAG, "sync data too big: ${body.contentLength()} bytes > 60 MB")
 							callbackError(SyncResponseTooBigException)
 							return
 						}
