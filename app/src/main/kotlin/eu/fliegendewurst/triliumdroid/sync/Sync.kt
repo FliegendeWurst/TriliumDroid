@@ -26,6 +26,38 @@ import kotlin.math.roundToInt
 object Sync {
 	private const val TAG = "Sync"
 
+	/**
+	 * Blobs (note contents, attachment contents, ...) larger than this many bytes
+	 * are not transferred to/from the sync server. This avoids [OutOfMemoryError]
+	 * on devices with a small heap limit. The server enforces this limit for pull
+	 * requests (maxBlobContentSize query parameter), the client enforces it for
+	 * push requests.
+	 */
+	const val MAX_BLOB_CONTENT_SIZE = 10000000
+
+	/**
+	 * Base64 decode [content], or return null if the decoded content is larger
+	 * than [maxBytes] bytes.
+	 */
+	fun decodeContentWithinLimit(content: String, maxBytes: Int): ByteArray? {
+		// base64 encodes 3 bytes into 4 characters (plus up to 2 padding chars),
+		// so this check is a cheap upper bound on the decoded size
+		var padding = 0
+		if (content.endsWith("==")) {
+			padding = 2
+		} else if (content.endsWith("=")) {
+			padding = 1
+		}
+		if ((content.length - padding).toLong() * 3 / 4 > maxBytes) {
+			return null
+		}
+		val decoded = content.decodeBase64() ?: return null
+		if (decoded.size > maxBytes) {
+			return null
+		}
+		return decoded.toByteArray()
+	}
+
 	private suspend fun syncPush(): Int = withContext(Dispatchers.IO) {
 		val instanceId = Preferences.instanceId()
 
@@ -160,8 +192,16 @@ object Sync {
 										ByteArray(0)
 									}
 								}
-								obj.put(column, Base64.encode(data))
+							if (data.size > MAX_BLOB_CONTENT_SIZE) {
+								Log.w(
+									TAG,
+									"not pushing oversized content of $entityName ($entityId): ${data.size} bytes"
+								)
+								obj.put(column, Base64.encode(ByteArray(0)))
 							} else {
+								obj.put(column, Base64.encode(data))
+							}
+						} else {
 								obj.put(column, x)
 							}
 						}
@@ -217,7 +257,7 @@ object Sync {
 				}
 			val logMarkerId = "trilium-droid"
 			val changesUri =
-				"/api/sync/changed?instanceId=${Preferences.instanceId()}&lastEntityChangeId=${lastSyncedPull}&logMarkerId=${logMarkerId}"
+				"/api/sync/changed?instanceId=${Preferences.instanceId()}&lastEntityChangeId=${lastSyncedPull}&logMarkerId=${logMarkerId}&maxBlobContentSize=${MAX_BLOB_CONTENT_SIZE}"
 
 			ConnectionUtil.doSyncRequest(changesUri, { resp ->
 				runBlocking {
@@ -265,16 +305,20 @@ object Sync {
 							var x = entity.get(fieldName)
 							if (x == JSONObject.NULL) {
 								cv.putNull(fieldName)
-							} else {
-								if (fieldName.equals("content") && x is String) {
-									val decoded = x.decodeBase64()
-									if (decoded == null) {
-										callbackError(IllegalStateException("failed to base64-decode content column in sync response"))
-										return@runBlocking
-									}
-									x = decoded.toByteArray()
+						} else {
+							if (fieldName.equals("content") && x is String) {
+								val decoded = decodeContentWithinLimit(x, MAX_BLOB_CONTENT_SIZE)
+								if (decoded == null) {
+									Log.w(
+										TAG,
+										"ignoring oversized or undecodable content of ${entityName} (${x.length} base64 chars)"
+									)
+									x = ByteArray(0)
+								} else {
+									x = decoded
 								}
-								when (x) {
+							}
+							when (x) {
 									is String -> {
 										cv.put(fieldName, x)
 									}
