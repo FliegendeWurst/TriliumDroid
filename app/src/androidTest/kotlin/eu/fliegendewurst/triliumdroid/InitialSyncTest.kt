@@ -54,7 +54,7 @@ class InitialSyncTest {
 	companion object {
 		private const val LOCAL_TEST = true
 		private val SYNC_WAIT_MS: Long = if (LOCAL_TEST) {
-			10000
+			20000
 		} else {
 			50000
 		}

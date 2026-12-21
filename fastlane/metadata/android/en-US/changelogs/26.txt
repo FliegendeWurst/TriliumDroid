@@ -1,0 +1,3 @@
+Features
+- Sync databases with large notes/attachments (content larger than 10 megabytes is skipped)
+- Allow hiding the action bar by long press
